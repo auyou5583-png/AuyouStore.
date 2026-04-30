@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AU YOU — Luxury Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#111;
+  --white:#fff;
+  --cream:#faf9f7;
+  --gray:#f5f5f5;
+  --gray2:#e8e8e8;
+  --text:#1a1a1a;
+  --text2:#666;
+  --gold:#b8963e;
+  --gold2:#d4af6a;
+  --accent:#111;
+  --border:#e0e0e0;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--text);font-family:'Montserrat',sans-serif;overflow-x:hidden}
+
+/* ── TOP BAR ── */
+.top-bar{background:var(--black);color:#fff;text-align:center;padding:8px;font-size:11px;letter-spacing:2px;font-weight:300}
+.top-bar span{color:var(--gold2)}
+
+/* ── NAVBAR ── */
+nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--border)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:70px}
+.logo-wrap{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.logo-main{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;letter-spacing:6px;color:var(--black);line-height:1}
+.logo-main span{color:var(--gold)}
+.logo-sub{font-size:7px;letter-spacing:5px;color:var(--text2);font-weight:400;text-transform:uppercase;margin-top:2px}
+.nav-icons{display:flex;align-items:center;gap:1.5rem}
+.nav-icon-btn{background:none;border:none;cursor:pointer;font-size:18px;color:var(--text);position:relative;padding:4px}
+.cart-badge{position:absolute;top:-4px;right:-6px;background:var(--gold);color:#fff;font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600}
+.nav-search{display:flex;align-items:center;gap:6px;border:1px solid var(--border);padding:6px 14px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:1px}
+.nav-search input{border:none;outline:none;font-family:'Montserrat',sans-serif;font-size:11px;width:160px;color:var(--text)}
+
+/* ── CATEGORY NAV ── */
+.cat-nav{border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:0;overflow-x:auto;background:#fff}
+.cat-btn{padding:14px 28px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:var(--text2);border:none;background:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .25s;font-family:'Montserrat',sans-serif}
+.cat-btn:hover,.cat-btn.active{color:var(--black);border-bottom-color:var(--black)}
+.cat-btn.active{font-weight:600}
+
+/* ── HERO ── */
+.hero{position:relative;height:88vh;min-height:560px;overflow:hidden;display:flex;align-items:center;background:#faf9f7}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(110deg,#faf9f7 45%,#f0ece4 100%)}
+.hero-content{position:relative;z-index:2;padding:0 5rem;max-width:620px}
+.hero-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1.5rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,6rem);font-weight:300;line-height:1.05;color:var(--black);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:13px;line-height:1.9;color:var(--text2);font-weight:300;max-width:440px;margin-bottom:2.5rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-dark{background:var(--black);color:#fff;border:none;padding:14px 36px;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .3s;text-decoration:none;display:inline-block}
+.btn-dark:hover{background:#333}
+.btn-border{background:transparent;color:var(--black);border:1px solid var(--black);padding:14px 36px;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-border:hover{background:var(--black);color:#fff}
+.hero-img{position:absolute;right:0;top:0;bottom:0;width:52%;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-tag{position:absolute;bottom:3rem;right:55%;background:#fff;padding:16px 22px;border-left:3px solid var(--gold);box-shadow:0 4px 30px rgba(0,0,0,0.08)}
+.hero-tag-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:4px}
+.hero-tag-val{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--black)}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;background:var(--black);padding:10px 0}
+.ticker-track{display:inline-flex;animation:tick 25s linear infinite;white-space:nowrap}
+.ticker-item{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#fff;padding:0 3rem;opacity:.7}
+.ticker-item span{color:var(--gold2);opacity:1}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── CATEGORIES HERO CARDS ── */
+.cat-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:60px 4rem}
+.cat-hero-card{position:relative;overflow:hidden;cursor:pointer;height:380px}
+.cat-hero-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.cat-hero-card:hover img{transform:scale(1.05)}
+.cat-hero-card:hover .cat-hero-overlay{opacity:1}
+.cat-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem}
+.cat-hero-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:6px}
+.cat-hero-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:#fff;margin-bottom:8px}
+.cat-hero-link{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);border-bottom:1px solid var(--gold2);padding-bottom:1px;display:inline-block}
+
+/* ── SECTION ── */
+.section{padding:70px 4rem}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
+.section-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:500}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:400;line-height:1.1}
+.section-title em{font-style:italic}
+.see-all{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .3s,border-color .3s}
+.see-all:hover{color:var(--black);border-color:var(--black)}
+
+/* ── PRODUCT GRID ── */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--gray2)}
+.product-card{background:#fff;cursor:pointer;position:relative;overflow:hidden;transition:box-shadow .3s}
+.product-card:hover{box-shadow:0 8px 40px rgba(0,0,0,.1)}
+.product-card:hover .pc-img{transform:scale(1.04)}
+.product-card:hover .pc-actions{opacity:1;transform:translateY(0)}
+.pc-img-wrap{overflow:hidden;background:var(--gray);aspect-ratio:3/3.5;display:flex;align-items:center;justify-content:center;position:relative}
+.pc-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pc-badge{position:absolute;top:12px;left:12px;padding:4px 10px;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;z-index:2}
+.badge-new{background:var(--black);color:#fff}
+.badge-sale{background:#c0392b;color:#fff}
+.badge-hot{background:var(--gold);color:#fff}
+.badge-exclu{background:#2c3e50;color:#fff}
+.pc-wish{position:absolute;top:10px;right:10px;background:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);opacity:0;transition:opacity .3s;z-index:2}
+.product-card:hover .pc-wish{opacity:1}
+.pc-actions{position:absolute;bottom:0;left:0;right:0;opacity:0;transform:translateY(8px);transition:all .3s;z-index:2}
+.pc-add{width:100%;padding:12px;background:var(--black);color:#fff;border:none;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.pc-add:hover{background:#333}
+.pc-info{padding:16px}
+.pc-brand{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:500}
+.pc-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--black);margin-bottom:8px;font-weight:400;line-height:1.3}
+.pc-footer{display:flex;align-items:center;justify-content:space-between}
+.pc-price{font-size:13px;font-weight:600;color:var(--black);letter-spacing:.5px}
+.pc-price-old{font-size:11px;color:var(--text2);text-decoration:line-through;margin-left:6px}
+.pc-sizes{font-size:9px;color:var(--text2);letter-spacing:1px}
+
+/* ── PROMO BANNER ── */
+.promo-banner{display:grid;grid-template-columns:1fr 1fr;margin:0 4rem;gap:2px}
+.promo-card{position:relative;height:320px;overflow:hidden;cursor:pointer}
+.promo-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.promo-card:hover img{transform:scale(1.05)}
+.promo-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.55) 0%,transparent 70%);display:flex;align-items:center;padding:3rem}
+.promo-content{}
+.promo-eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px}
+.promo-title{font-family:'Cormorant Garamond',serif;font-size:2rem;color:#fff;font-weight:300;line-height:1.2;margin-bottom:1rem}
+.promo-btn{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+
+/* ── FEATURES ── */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.feature{padding:36px 2rem;display:flex;align-items:center;gap:1rem;border-right:1px solid var(--border)}
+.feature:last-child{border-right:none}
+.feat-icon{font-size:1.6rem;flex-shrink:0}
+.feat-title{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--black);margin-bottom:4px}
+.feat-desc{font-size:10px;color:var(--text2);line-height:1.6;font-weight:300}
+
+/* ── FOOTER ── */
+footer{background:var(--black);color:#fff;padding:5rem 4rem 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-brand-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;letter-spacing:6px;margin-bottom:1rem;font-weight:300}
+.footer-brand-logo span{color:var(--gold2)}
+.footer-tagline{font-size:11px;line-height:1.9;color:rgba(255,255,255,.4);font-weight:300;max-width:240px}
+.footer-col-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);margin-bottom:1.2rem;font-weight:500}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300;transition:color .3s;letter-spacing:.5px}
+.footer-links a:hover{color:var(--gold2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between}
+.footer-copy{font-size:10px;color:rgba(255,255,255,.2);letter-spacing:1px}
+.footer-socials{display:flex;gap:14px}
+.soc{width:32px;height:32px;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(255,255,255,.4);text-decoration:none;transition:all .3s;cursor:pointer}
+.soc:hover{border-color:var(--gold2);color:var(--gold2)}
+
+/* ── CART DRAWER ── */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2000;opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer-overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;right:-480px;top:0;bottom:0;width:420px;background:#fff;z-index:2001;transition:right .35s ease;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.8rem 2rem;border-bottom:1px solid var(--border)}
+.drawer-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400}
+.drawer-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text2);padding:4px}
+.drawer-items{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.drawer-empty{text-align:center;padding:4rem 1rem;color:var(--text2)}
+.drawer-empty-icon{font-size:3rem;margin-bottom:1rem}
+.drawer-empty p{font-size:12px;letter-spacing:1px}
+.cart-item{display:flex;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.cart-item-img{width:70px;height:80px;object-fit:cover;background:var(--gray);flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-brand{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1rem;margin:3px 0 8px}
+.cart-item-price{font-size:12px;font-weight:600}
+.cart-item-remove{background:none;border:none;font-size:11px;color:var(--text2);cursor:pointer;letter-spacing:1px;text-decoration:underline}
+.drawer-foot{padding:1.5rem 2rem;border-top:1px solid var(--border)}
+.drawer-total{display:flex;justify-content:space-between;font-size:12px;margin-bottom:1rem}
+.drawer-total span:last-child{font-weight:600;font-size:14px}
+.drawer-checkout{width:100%;padding:16px;background:var(--black);color:#fff;border:none;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+
+/* CATEGORY SECTIONS hidden by default */
+.cat-section{display:none}
+.cat-section.active{display:block}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav-top{padding:0 1.5rem}
+  .nav-links{display:none}
+  .hero-img{display:none}
+  .hero-content{padding:0 1.5rem}
+  .cat-hero{grid-template-columns:1fr 1fr;margin:2rem 1.5rem}
+  .cat-hero-card{height:220px}
+  .section{padding:40px 1.5rem}
+  .products{grid-template-columns:1fr 1fr}
+  .promo-banner{grid-template-columns:1fr;margin:0 1.5rem}
+  .features{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .drawer{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">Livraison offerte dès 200€ · <span>Code : AUYOU10</span> · Livraison partout en France · Déplacement sur rendez-vous</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-top">
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Rechercher...">
+    </div>
+
+    <a href="#" class="logo-wrap" onclick="showAll()">
+      <span class="logo-main"><span>AU</span> YOU</span>
+      <span class="logo-sub">Luxury Store · 1.1</span>
+    </a>
+
+    <div class="nav-icons">
+      <button class="nav-icon-btn" title="Compte">👤</button>
+      <button class="nav-icon-btn" title="Wishlist">♡</button>
+      <button class="nav-icon-btn" onclick="toggleCart()" title="Panier" style="position:relative">
+        🛍
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="cat-nav">
+    <button class="cat-btn active" onclick="showCat('all',this)">Tout</button>
+    <button class="cat-btn" onclick="showCat('sneakers',this)">Sneakers</button>
+    <button class="cat-btn" onclick="showCat('sacs',this)">Sacs</button>
+    <button class="cat-btn" onclick="showCat('lunettes',this)">Lunettes</button>
+    <button class="cat-btn" onclick="showCat('casquettes',this)">Casquettes</button>
+    <button class="cat-btn" onclick="showCat('new',this)">Nouveautés</button>
+    <button class="cat-btn" onclick="showCat('promo',this)">Promos</button>
+  </div>
+</nav>
+
+<!-- HERO (visible on "all" only) -->
+<div id="hero-block">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Nouvelle Collection 2025</p>
+      <h1 class="hero-title">L'excellence<br>à votre <em>portée</em></h1>
+      <p class="hero-desc">Des paires de luxe, des accessoires iconiques — sélectionnés pour leur qualité 1.1, livrés partout en France ou en déplacement directement chez vous.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-dark" onclick="showCat('sneakers',document.querySelector('.cat-btn:nth-child(2)'))">Voir les paires</a>
+        <a href="#" class="btn-border" onclick="showCat('sacs',document.querySelector('.cat-btn:nth-child(3)'))">Sacs & Accessoires</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85&fit=crop" alt="Sneaker luxe" loading="lazy">
+    </div>
+    <div class="hero-tag">
+      <div class="hero-tag-label">À partir de</div>
+      <div class="hero-tag-val">89 €</div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">AU YOU <span>★</span></span>
+      <span class="ticker-item">SNEAKERS LUXE <span>★</span></span>
+      <span class="ticker-item">LIVRAISON FRANCE <span>★</span></span>
+      <span class="ticker-item">DÉPLACEMENT <span>★</span></span>
+      <span class="ticker-item">QUALITÉ 1.1 <span>★</span></span>
+      <span class="ticker-item">SACS LUXE <span>★</span></span>
+      <span class="ticker-item">LUNETTES <span>★</span></span>
+      <span class="ticker-item">CASQUETTES <span>★</span></span>
+      <span class="ticker-item">AU YOU <span>★</span></span>
+      <span class="ticker-item">SNEAKERS LUXE <span>★</span></span>
+      <span class="ticker-item">LIVRAISON FRANCE <span>★</span></span>
+      <span class="ticker-item">DÉPLACEMENT <span>★</span></span>
+      <span class="ticker-item">QUALITÉ 1.1 <span>★</span></span>
+      <span class="ticker-item">SACS LUXE <span>★</span></span>
+      <span class="ticker-item">LUNETTES <span>★</span></span>
+      <span class="ticker-item">CASQUETTES <span>★</span></span>
+    </div>
+  </div>
+
+  <!-- CATEGORY CARDS -->
+  <div class="cat-hero">
+    <div class="cat-hero-card" onclick="showCat('sneakers',document.querySelector('.cat-btn:nth-child(2)'))">
+      <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=600&q=80&fit=crop" alt="Sneakers">
+      <div class="cat-hero-overlay">
+        <span class="cat-hero-label">Collection</span>
+        <div class="cat-hero-title">Sneakers</div>
+        <span class="cat-hero-link">Découvrir →</span>
+      </div>
+    </div>
+    <div class="cat-hero-card" onclick="showCat('sacs',document.querySelector('.cat-btn:nth-child(3)'))">
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80&fit=crop" alt="Sacs luxe">
+      <div class="cat-hero-overlay">
+        <span class="cat-hero-label">Maroquinerie</span>
+        <div class="cat-hero-title">Sacs de Luxe</div>
+        <span class="cat-hero-link">Découvrir →</span>
+      </div>
+    </div>
+    <div class="cat-hero-card" onclick="showCat('lunettes',document.querySelector('.cat-btn:nth-child(4)'))">
+      <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80&fit=crop" alt="Lunettes">
+      <div class="cat-hero-overlay">
+        <span class="cat-hero-label">Optique</span>
+        <div class="cat-hero-title">Lunettes</div>
+        <span class="cat-hero-link">Découvrir →</span>
+      </div>
+    </div>
+    <div class="cat-hero-card" onclick="showCat('casquettes',document.querySelector('.cat-btn:nth-child(5)'))">
+      <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80&fit=crop" alt="Casquettes">
+      <div class="cat-hero-overlay">
+        <span class="cat-hero-label">Headwear</span>
+        <div class="cat-hero-title">Casquettes</div>
+        <span class="cat-hero-link">Découvrir →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES BAR -->
+<div class="features">
+  <div class="feature">
+    <span class="feat-icon">🚚</span>
+    <div>
+      <div class="feat-title">Livraison France</div>
+      <div class="feat-desc">Partout en France, offerte dès 200€</div>
+    </div>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">🤝</span>
+    <div>
+      <div class="feat-title">Déplacement</div>
+      <div class="feat-desc">On vient chez vous sur rendez-vous</div>
+    </div>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">✅</span>
+    <div>
+      <div class="feat-title">Qualité 1.1</div>
+      <div class="feat-desc">Chaque article soigneusement contrôlé</div>
+    </div>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">🔒</span>
+    <div>
+      <div class="feat-title">Paiement Sécurisé</div>
+      <div class="feat-desc">CB, PayPal, virement, plusieurs fois</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SNEAKERS (20 articles)
+═══════════════════════════════════ -->
+<section class="cat-section active section" id="sec-sneakers">
+  <div class="section-head">
+    <div>
+      <p class="section-label">// Paires de Luxe</p>
+      <h2 class="section-title">Sneakers <em>Premium</em></h2>
+    </div>
+    <a href="#" class="see-all">20 modèles disponibles</a>
+  </div>
+  <div class="products" id="grid-sneakers"></div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner" id="promo-block">
+  <div class="promo-card">
+    <img src="https://images.unsplash.com/photo-1556906781-9a412961a812?w=800&q=80&fit=crop" alt="Collection exclusive">
+    <div class="promo-overlay">
+      <div class="promo-content">
+        <p class="promo-eyebrow">Offre limitée</p>
+        <p class="promo-title">Nouvelles<br>Arrivées</p>
+        <span class="promo-btn">Voir la collection →</span>
+      </div>
+    </div>
+  </div>
+  <div class="promo-card">
+    <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&q=80&fit=crop" alt="Sacs luxe">
+    <div class="promo-overlay">
+      <div class="promo-content">
+        <p class="promo-eyebrow">Maroquinerie</p>
+        <p class="promo-title">Sacs &<br>Accessoires</p>
+        <span class="promo-btn">Découvrir →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SACS (20 articles)
+═══════════════════════════════════ -->
+<section class="cat-section section" id="sec-sacs">
+  <div class="section-head">
+    <div>
+      <p class="section-label">// Maroquinerie</p>
+      <h2 class="section-title">Sacs de <em>Luxe</em></h2>
+    </div>
+    <span style="font-size:10px;color:var(--text2);letter-spacing:1px">À partir de 180€</span>
+  </div>
+  <div class="products" id="grid-sacs"></div>
+</section>
+
+<!-- ══════════════════════════════════
+     LUNETTES (20 articles)
+═══════════════════════════════════ -->
+<section class="cat-section section" id="sec-lunettes">
+  <div class="section-head">
+    <div>
+      <p class="section-label">// Optique Luxe</p>
+      <h2 class="section-title">Lunettes <em>de Soleil</em></h2>
+    </div>
+    <span style="font-size:10px;color:var(--text2);letter-spacing:1px">À partir de 90€</span>
+  </div>
+  <div class="products" id="grid-lunettes"></div>
+</section>
+
+<!-- ══════════════════════════════════
+     CASQUETTES (20 articles)
+═══════════════════════════════════ -->
+<section class="cat-section section" id="sec-casquettes">
+  <div class="section-head">
+    <div>
+      <p class="section-label">// Headwear</p>
+      <h2 class="section-title">Casquettes <em>Premium</em></h2>
+    </div>
+    <span style="font-size:10px;color:var(--text2);letter-spacing:1px">À partir de 110€</span>
+  </div>
+  <div class="products" id="grid-casquettes"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-logo"><span>AU</span> YOU</div>
+      <p class="footer-tagline">Des paires et accessoires de luxe qualité 1.1, livrés partout en France ou en déplacement chez vous.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Boutique</p>
+      <ul class="footer-links">
+        <li><a href="#">Sneakers</a></li>
+        <li><a href="#">Sacs de Luxe</a></li>
+        <li><a href="#">Lunettes</a></li>
+        <li><a href="#">Casquettes</a></li>
+        <li><a href="#">Nouveautés</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Service</p>
+      <ul class="footer-links">
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Déplacement</a></li>
+        <li><a href="#">Retours</a></li>
+        <li><a href="#">Suivi commande</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Contact</p>
+      <ul class="footer-links">
+        <li><a href="mailto:contact@auyou.fr">contact@auyou.fr</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Rendez-vous</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 AU YOU — Tous droits réservés</p>
+    <div class="footer-socials">
+      <a class="soc" href="#">ig</a>
+      <a class="soc" href="#">tt</a>
+      <a class="soc" href="#">wa</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleCart()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <span class="drawer-title">Mon Panier</span>
+    <button class="drawer-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <div class="drawer-empty">
+      <div class="drawer-empty-icon">🛍</div>
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <div class="drawer-total">
+      <span>Total</span>
+      <span id="drawerTotal">0 €</span>
+    </div>
+    <button class="drawer-checkout">Passer commande →</button>
+  </div>
+</div>
+
+<script>
+/* ─── DATA ─── */
+const SNEAKERS = [
+  {brand:"Chanel",name:"Chanel Sneaker CC Blanc",price:890,badge:"new",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80&fit=crop"},
+  {brand:"Louis Vuitton",name:"LV Archlight 2.0",price:1150,badge:"exclu",img:"https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=500&q=80&fit=crop"},
+  {brand:"Dior",name:"Dior B23 High Top",price:980,badge:"hot",img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&q=80&fit=crop"},
+  {brand:"Balenciaga",name:"Triple S White",price:750,badge:"",img:"https://images.unsplash.com/photo-1584735175315-9d5df23be621?w=500&q=80&fit=crop"},
+  {brand:"Gucci",name:"Gucci Rhyton Leather",price:680,badge:"",img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&q=80&fit=crop"},
+  {brand:"Saucony",name:"Saucony Shadow 6000",price:185,badge:"new",img:"https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500&q=80&fit=crop"},
+  {brand:"Saucony",name:"Saucony Jazz Original",price:165,badge:"",img:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=80&fit=crop"},
+  {brand:"Saucony",name:"Saucony Ride 17",price:210,badge:"hot",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=501&q=80&fit=crop"},
+  {brand:"Valentino",name:"Valentino Garavani VLogo",price:820,badge:"exclu",img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500&q=80&fit=crop"},
+  {brand:"Off-White",name:"Off-White Out Of Office",price:650,badge:"",img:"https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=500&q=80&fit=crop"},
+  {brand:"Prada",name:"Prada Cloudbust Thunder",price:990,badge:"new",img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500&q=80&fit=crop"},
+  {brand:"Bottega Veneta",name:"Bottega Speedster",price:1050,badge:"exclu",img:"https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=500&q=80&fit=crop"},
+  {brand:"Alexander McQueen",name:"McQueen Oversized Sole",price:560,badge:"",img:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80&fit=crop"},
+  {brand:"Saint Laurent",name:"SL61 Signature Trainer",price:720,badge:"hot",img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500&q=80&fit=crop"},
+  {brand:"Fendi",name:"Fendi Flow Low",price:870,badge:"",img:"https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?w=500&q=80&fit=crop"},
+  {brand:"Versace",name:"Versace Greca Odissea",price:695,badge:"new",img:"https://images.unsplash.com/photo-1504198070170-4ca53bb1c1fa?w=500&q=80&fit=crop"},
+  {brand:"Moncler",name:"Moncler Trailgrip GTX",price:580,badge:"",img:"https://images.unsplash.com/photo-1613987549117-13c4781b32d3?w=500&q=80&fit=crop"},
+  {brand:"Loro Piana",name:"LP Summer Walk",price:1200,badge:"exclu",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=502&q=80&fit=crop"},
+  {brand:"Berluti",name:"Berluti Fast Track",price:1350,badge:"",img:"https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=501&q=80&fit=crop"},
+  {brand:"Celine",name:"Celine CT-04 Trainer",price:745,badge:"hot",img:"https://images.unsplash.com/photo-1605048109168-00fd2e72e1ec?w=500&q=80&fit=crop"},
+];
+
+const SACS = [
+  {brand:"Chanel",name:"Chanel Classic Flap Medium",price:8900,badge:"exclu",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80&fit=crop"},
+  {brand:"Louis Vuitton",name:"LV Neverfull MM Monogram",price:2100,badge:"hot",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&q=80&fit=crop"},
+  {brand:"Hermès",name:"Hermès Birkin 30 Togo",price:11500,badge:"exclu",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80&fit=crop"},
+  {brand:"Gucci",name:"Gucci Marmont GG Medium",price:1650,badge:"new",img:"https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=500&q=80&fit=crop"},
+  {brand:"Dior",name:"Dior Lady Small",price:3400,badge:"",img:"https://images.unsplash.com/photo-1591561954557-26941169b49e?w=500&q=80&fit=crop"},
+  {brand:"Balenciaga",name:"Balenciaga City Bag Classic",price:1550,badge:"",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=501&q=80&fit=crop"},
+  {brand:"Prada",name:"Prada Galleria Saffiano",price:2800,badge:"new",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80&fit=crop"},
+  {brand:"Bottega Veneta",name:"BV Jodie Intrecciato",price:2250,badge:"hot",img:"https://images.unsplash.com/photo-1575891432827-3d5f69c3fd32?w=500&q=80&fit=crop"},
+  {brand:"Celine",name:"Celine Luggage Nano",price:1950,badge:"",img:"https://images.unsplash.com/photo-1590574858782-4d89f9da5965?w=500&q=80&fit=crop"},
+  {brand:"Saint Laurent",name:"SL Sac de Jour Nano",price:1490,badge:"",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=501&q=80&fit=crop"},
+  {brand:"Fendi",name:"Fendi Baguette Canvas FF",price:2600,badge:"exclu",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=502&q=80&fit=crop"},
+  {brand:"Valentino",name:"Valentino Rockstud Tote",price:2100,badge:"new",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=501&q=80&fit=crop"},
+  {brand:"Givenchy",name:"Givenchy Antigona Small",price:1890,badge:"",img:"https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=501&q=80&fit=crop"},
+  {brand:"Burberry",name:"Burberry TB Bag",price:1250,badge:"",img:"https://images.unsplash.com/photo-1591561954557-26941169b49e?w=501&q=80&fit=crop"},
+  {brand:"Loewe",name:"Loewe Puzzle Bag Small",price:2950,badge:"hot",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=502&q=80&fit=crop"},
+  {brand:"Off-White",name:"Off-White Jitney Bag",price:890,badge:"",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=501&q=80&fit=crop"},
+  {brand:"Jacquemus",name:"Jacquemus Le Bambino",price:580,badge:"new",img:"https://images.unsplash.com/photo-1590574858782-4d89f9da5965?w=501&q=80&fit=crop"},
+  {brand:"Chloé",name:"Chloé Nile Bracelet Bag",price:1380,badge:"",img:"https://images.unsplash.com/photo-1575891432827-3d5f69c3fd32?w=501&q=80&fit=crop"},
+  {brand:"Louis Vuitton",name:"LV Multi Pochette Acc.",price:1850,badge:"exclu",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=502&q=80&fit=crop"},
+  {brand:"Hermès",name:"Hermès Constance 18",price:9800,badge:"exclu",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=503&q=80&fit=crop"},
+];
+
+const LUNETTES = [
+  {brand:"Chanel",name:"Chanel CC Square Sunglasses",price:420,badge:"exclu",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&q=80&fit=crop"},
+  {brand:"Dior",name:"Dior So Real Pop",price:380,badge:"new",img:"https://images.unsplash.com/photo-1508296695146-257a814070b4?w=500&q=80&fit=crop"},
+  {brand:"Louis Vuitton",name:"LV My Monogram Round",price:490,badge:"",img:"https://images.unsplash.com/photo-1473496169904-658ba7574b0d?w=500&q=80&fit=crop"},
+  {brand:"Gucci",name:"Gucci GG0061S Oversize",price:320,badge:"hot",img:"https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=500&q=80&fit=crop"},
+  {brand:"Prada",name:"Prada Symbole Round",price:360,badge:"",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=501&q=80&fit=crop"},
+  {brand:"Balenciaga",name:"Balenciaga Dynasty",price:395,badge:"new",img:"https://images.unsplash.com/photo-1508296695146-257a814070b4?w=501&q=80&fit=crop"},
+  {brand:"Off-White",name:"Off-White OERI006 Arrow",price:280,badge:"",img:"https://images.unsplash.com/photo-1473496169904-658ba7574b0d?w=501&q=80&fit=crop"},
+  {brand:"Saint Laurent",name:"SL M1/F Rectangular",price:310,badge:"",img:"https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=501&q=80&fit=crop"},
+  {brand:"Valentino",name:"Valentino Rockstud Aviator",price:350,badge:"hot",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=502&q=80&fit=crop"},
+  {brand:"Givenchy",name:"Givenchy GV40021I",price:290,badge:"",img:"https://images.unsplash.com/photo-1508296695146-257a814070b4?w=502&q=80&fit=crop"},
+  {brand:"Bottega Veneta",name:"BV1143S Oval Sunglasses",price:420,badge:"exclu",img:"https://images.unsplash.com/photo-1473496169904-658ba7574b0d?w=502&q=80&fit=crop"},
+  {brand:"Celine",name:"Celine CL40198U",price:340,badge:"new",img:"https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=502&q=80&fit=crop"},
+  {brand:"Loewe",name:"Loewe LW40033U Round",price:380,badge:"",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=503&q=80&fit=crop"},
+  {brand:"Dior",name:"Dior Signature S5F",price:410,badge:"hot",img:"https://images.unsplash.com/photo-1508296695146-257a814070b4?w=503&q=80&fit=crop"},
+  {brand:"Miu Miu",name:"Miu Miu Eyewear SMU 09W",price:330,badge:"",img:"https://images.unsplash.com/photo-1473496169904-658ba7574b0d?w=503&q=80&fit=crop"},
+  {brand:"Burberry",name:"Burberry BE4312 Square",price:260,badge:"",img:"https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=503&q=80&fit=crop"},
+  {brand:"Tom Ford",name:"Tom Ford FT0858 Blonde",price:450,badge:"exclu",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=504&q=80&fit=crop"},
+  {brand:"Fendi",name:"Fendi FE40002U",price:390,badge:"new",img:"https://images.unsplash.com/photo-1508296695146-257a814070b4?w=504&q=80&fit=crop"},
+  {brand:"Versace",name:"Versace VE2150Q Medusa",price:300,badge:"",img:"https://images.unsplash.com/photo-1473496169904-658ba7574b0d?w=504&q=80&fit=crop"},
+  {brand:"Jacquemus",name:"Jacquemus Les Lunettes",price:180,badge:"hot",img:"https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=504&q=80&fit=crop"},
+];
+
+const CASQUETTES = [
+  {brand:"Louis Vuitton",name:"LV Monogram Cap",price:490,badge:"exclu",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500&q=80&fit=crop"},
+  {brand:"Dior",name:"Dior Oblique Baseball Cap",price:520,badge:"new",img:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=500&q=80&fit=crop"},
+  {brand:"Gucci",name:"Gucci GG Canvas Cap",price:380,badge:"hot",img:"https://images.unsplash.com/photo-1534215754734-18e55d13e346?w=500&q=80&fit=crop"},
+  {brand:"Balenciaga",name:"Balenciaga Logo Cap",price:350,badge:"",img:"https://images.unsplash.com/photo-1625910513316-a42f1ae7c7fd?w=500&q=80&fit=crop"},
+  {brand:"Chanel",name:"Chanel CC Sports Cap",price:680,badge:"exclu",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=501&q=80&fit=crop"},
+  {brand:"Prada",name:"Prada Re-Nylon Baseball",price:445,badge:"new",img:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=501&q=80&fit=crop"},
+  {brand:"Off-White",name:"Off-White Industrial Cap",price:290,badge:"",img:"https://images.unsplash.com/photo-1534215754734-18e55d13e346?w=501&q=80&fit=crop"},
+  {brand:"Saint Laurent",name:"SL Logo Embossed Cap",price:340,badge:"hot",img:"https://images.unsplash.com/photo-1625910513316-a42f1ae7c7fd?w=501&q=80&fit=crop"},
+  {brand:"Fendi",name:"Fendi FF Zucca Cap",price:410,badge:"",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=502&q=80&fit=crop"},
+  {brand:"Burberry",name:"Burberry TB Cap Check",price:310,badge:"",img:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=502&q=80&fit=crop"},
+  {brand:"Valentino",name:"Valentino VLogo Signature",price:390,badge:"new",img:"https://images.unsplash.com/photo-1534215754734-18e55d13e346?w=502&q=80&fit=crop"},
+  {brand:"Givenchy",name:"Givenchy 4G Cap Denim",price:330,badge:"",img:"https://images.unsplash.com/photo-1625910513316-a42f1ae7c7fd?w=502&q=80&fit=crop"},
+  {brand:"Versace",name:"Versace Medusa Logo Cap",price:360,badge:"hot",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=503&q=80&fit=crop"},
+  {brand:"Moncler",name:"Moncler Baseball Cap",price:275,badge:"",img:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=503&q=80&fit=crop"},
+  {brand:"Ami Paris",name:"Ami de Cœur Cap",price:195,badge:"",img:"https://images.unsplash.com/photo-1534215754734-18e55d13e346?w=503&q=80&fit=crop"},
+  {brand:"Kenzo",name:"Kenzo Boke Flower Cap",price:185,badge:"new",img:"https://images.unsplash.com/photo-1625910513316-a42f1ae7c7fd?w=503&q=80&fit=crop"},
+  {brand:"Palm Angels",name:"Palm Angels Palm Logo Cap",price:230,badge:"",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=504&q=80&fit=crop"},
+  {brand:"Rhude",name:"Rhude Logo Cap Blanc",price:215,badge:"hot",img:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=504&q=80&fit=crop"},
+  {brand:"Represent",name:"Represent Owners Cap",price:145,badge:"",img:"https://images.unsplash.com/photo-1534215754734-18e55d13e346?w=504&q=80&fit=crop"},
+  {brand:"Casablanca",name:"Casablanca Logo Vintage",price:260,badge:"exclu",img:"https://images.unsplash.com/photo-1625910513316-a42f1ae7c7fd?w=504&q=80&fit=crop"},
+];
+
+/* ─── CART ─── */
+let cart = [];
+function fmtPrice(p){return p.toLocaleString('fr-FR')+" €"}
+
+function buildGrid(items, gridId){
+  const el = document.getElementById(gridId);
+  el.innerHTML = items.map((p,i)=>`
+    <div class="product-card">
+      <div class="pc-img-wrap">
+        <img class="pc-img" src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge?`<span class="pc-badge badge-${p.badge}">${p.badge.toUpperCase()}</span>`:''}
+        <button class="pc-wish" onclick="toggleWish(this)">♡</button>
+        <div class="pc-actions">
+          <button class="pc-add" onclick="addCart(${i},'${gridId}')">Ajouter au panier</button>
+        </div>
+      </div>
+      <div class="pc-info">
+        <p class="pc-brand">${p.brand}</p>
+        <p class="pc-name">${p.name}</p>
+        <div class="pc-footer">
+          <span class="pc-price">${fmtPrice(p.price)}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+buildGrid(SNEAKERS,'grid-sneakers');
+buildGrid(SACS,'grid-sacs');
+buildGrid(LUNETTES,'grid-lunettes');
+buildGrid(CASQUETTES,'grid-casquettes');
+
+function getDataByGrid(gridId){
+  if(gridId==='grid-sneakers') return SNEAKERS;
+  if(gridId==='grid-sacs') return SACS;
+  if(gridId==='grid-lunettes') return LUNETTES;
+  return CASQUETTES;
+}
+
+window.addCart = function(idx, gridId){
+  const data = getDataByGrid(gridId);
+  const p = data[idx];
+  cart.push(p);
+  updateCart();
+  renderDrawerItems();
+  toggleCart();
+};
+
+window.toggleWish = function(btn){
+  btn.style.color = btn.style.color==='red'?'':'red';
+  btn.textContent = btn.textContent==='♥'?'♡':'♥';
+};
+
+function updateCart(){
+  document.getElementById('cartBadge').textContent = cart.length;
+  const total = cart.reduce((a,b)=>a+b.price,0);
+  document.getElementById('drawerTotal').textContent = fmtPrice(total);
+}
+
+function renderDrawerItems(){
+  const el = document.getElementById('drawerItems');
+  if(!cart.length){
+    el.innerHTML=`<div class="drawer-empty"><div class="drawer-empty-icon">🛍</div><p>Votre panier est vide</p></div>`;
+    return;
+  }
+  el.innerHTML = cart.map((p,i)=>`
+    <div class="cart-item">
+      <img class="cart-item-img" src="${p.img}" alt="${p.name}">
+      <div class="cart-item-info">
+        <p class="cart-item-brand">${p.brand}</p>
+        <p class="cart-item-name">${p.name}</p>
+        <p class="cart-item-price">${fmtPrice(p.price)}</p>
+        <button class="cart-item-remove" onclick="removeCart(${i})">Retirer</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.removeCart = function(i){
+  cart.splice(i,1);
+  updateCart();
+  renderDrawerItems();
+};
+
+window.toggleCart = function(){
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('drawerOverlay').classList.toggle('open');
+};
+
+/* ─── CATEGORIES ─── */
+function showCat(cat, btn){
+  // update buttons
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+
+  // hero block
+  const heroBlock = document.getElementById('hero-block');
+  const promoBlock = document.getElementById('promo-block');
+  heroBlock.style.display = (cat==='all')?'':'none';
+  promoBlock.style.display = (cat==='all'||cat==='sneakers')?'':'none';
+
+  const sections = ['sneakers','sacs','lunettes','casquettes'];
+  if(cat==='all'){
+    sections.forEach(s=>document.getElementById('sec-'+s).classList.add('active'));
+    sections.forEach(s=>document.getElementById('sec-'+s).style.display='');
+  } else if(cat==='new'||cat==='promo'){
+    sections.forEach(s=>{
+      document.getElementById('sec-'+s).style.display='';
+      document.getElementById('sec-'+s).classList.add('active');
+    });
+  } else {
+    sections.forEach(s=>{
+      const el = document.getElementById('sec-'+s);
+      if(s===cat){el.style.display='';el.classList.add('active');}
+      else{el.style.display='none';el.classList.remove('active');}
+    });
+  }
+}
+
+window.showAll = function(){
+  showCat('all',document.querySelector('.cat-btn'));
+};
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.product-card,.livraison-card,.cat-hero-card').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
